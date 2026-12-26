@@ -15,6 +15,13 @@ public class TrailingZero {
         return res;
     }
 
+    public static int getTrailingZeroRec(int n, int pow5, int res){
+        if(pow5 >= n){
+            return res + (n/pow5);
+        }
+        return getTrailingZeroRec(n, (pow5*5), res + (n/pow5));
+    }
+
 
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
@@ -23,7 +30,9 @@ public class TrailingZero {
         int n = scan.nextInt();
 
         int res = getTrailingZeroOf(n);
+        int res1 = getTrailingZeroRec(n,5,0);
 
         System.out.println("Trailing zero of " + n + " is:- " + res);
+        System.out.println("Trailing zero of " + n + " using recursion is:- " + res1);
     }
 }
