@@ -25,8 +25,7 @@ public class GCD_HCF {
         int a = scan.nextInt();
         int b = scan.nextInt();
 
-        int min = Math.min(a,b);
-        int res = getGCD(min, a, b);
+        int res = getGCD(a, b);
         int resBatter = getGCDByEucAl(a, b);
         int resMoreBatter = getGCDGabAl(a, b);
 
@@ -35,7 +34,8 @@ public class GCD_HCF {
         System.out.println("GCD of " + a + " ans " + b + " is more batter way :- " + resMoreBatter);
     }
 // bruteforce approach
-    public static int getGCD(int min, int a, int b){
+    public static int getGCD(int a, int b){
+        int min = Math.min(a,b);
         for(int i = min; i >= 1; i--){
             if(a % i == 0 && b % i == 0){
                 return i;
